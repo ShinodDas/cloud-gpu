@@ -30,6 +30,14 @@ RUN git init -q custom_nodes/ComfyUI-Workflow-Encrypt && git -C custom_nodes/Com
  && if [ -f custom_nodes/ComfyUI-Workflow-Encrypt/requirements.txt ]; then pip install -r custom_nodes/ComfyUI-Workflow-Encrypt/requirements.txt; fi
 RUN git init -q custom_nodes/rgthree-comfy && git -C custom_nodes/rgthree-comfy fetch -q --depth 1 https://github.com/rgthree/rgthree-comfy 274be266c91a00b99123230ba6b7cba210e48fd5 && git -C custom_nodes/rgthree-comfy checkout -q FETCH_HEAD \
  && if [ -f custom_nodes/rgthree-comfy/requirements.txt ]; then pip install -r custom_nodes/rgthree-comfy/requirements.txt; fi
+RUN git init -q custom_nodes/comfyui-pixaroma && git -C custom_nodes/comfyui-pixaroma fetch -q --depth 1 https://gitlab.com/pixaroma/comfyui-pixaroma.git c803dcd3a391753b438d99176c0c16272e459f44 && git -C custom_nodes/comfyui-pixaroma checkout -q FETCH_HEAD \
+ && if [ -f custom_nodes/comfyui-pixaroma/requirements.txt ]; then pip install -r custom_nodes/comfyui-pixaroma/requirements.txt; fi
+RUN git init -q custom_nodes/ComfyUI_Comfyroll_CustomNodes && git -C custom_nodes/ComfyUI_Comfyroll_CustomNodes fetch -q --depth 1 https://github.com/Suzie1/ComfyUI_Comfyroll_CustomNodes d78b780ae43fcf8c6b7c6505e6ffb4584281ceca && git -C custom_nodes/ComfyUI_Comfyroll_CustomNodes checkout -q FETCH_HEAD \
+ && if [ -f custom_nodes/ComfyUI_Comfyroll_CustomNodes/requirements.txt ]; then pip install -r custom_nodes/ComfyUI_Comfyroll_CustomNodes/requirements.txt; fi
+RUN git init -q custom_nodes/ComfyUI-Detail-Daemon && git -C custom_nodes/ComfyUI-Detail-Daemon fetch -q --depth 1 https://github.com/Jonseed/ComfyUI-Detail-Daemon 3394e44afea04ed0188fb37b21f0d9952469766b && git -C custom_nodes/ComfyUI-Detail-Daemon checkout -q FETCH_HEAD \
+ && if [ -f custom_nodes/ComfyUI-Detail-Daemon/requirements.txt ]; then pip install -r custom_nodes/ComfyUI-Detail-Daemon/requirements.txt; fi
+RUN git init -q custom_nodes/ComfyUI-KJNodes && git -C custom_nodes/ComfyUI-KJNodes fetch -q --depth 1 https://github.com/kijai/ComfyUI-KJNodes 01cec8f4519e35fdbd4f3e40c8e72bcf3fe692db && git -C custom_nodes/ComfyUI-KJNodes checkout -q FETCH_HEAD \
+ && if [ -f custom_nodes/ComfyUI-KJNodes/requirements.txt ]; then pip install -r custom_nodes/ComfyUI-KJNodes/requirements.txt; fi
 
 # Worker code last: editing it only rebuilds this layer.
 COPY worker /worker
