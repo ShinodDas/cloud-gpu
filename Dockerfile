@@ -12,6 +12,11 @@ WORKDIR /comfyui/models
 RUN curl -fsSL --retry 5 --create-dirs -o vae/flux2-vae.safetensors https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors
 RUN curl -fsSL --retry 5 --create-dirs -o text_encoders/qwen_3_4b.safetensors https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors
 RUN curl -fsSL --retry 5 --create-dirs -o diffusion_models/flux-2-klein-4b.safetensors https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/main/split_files/diffusion_models/flux-2-klein-4b.safetensors
+RUN curl -fsSL --retry 5 --create-dirs -o diffusion_models/qwen_image_2.1_int8_convrot.safetensors https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors
+RUN curl -fsSL --retry 5 --create-dirs -o text_encoders/qwen3vl_8b_int8_convrot.safetensors https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors
+RUN curl -fsSL --retry 5 --create-dirs -o vae/qwen_image_2.1_vae_bf16.safetensors https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors
+RUN curl -fsSL --retry 5 --create-dirs -o diffusion_models/flux3-image-klein-bf16.safetensors https://huggingface.co/ml-resources/flux-3-image-klein-comfy/resolve/main/diffusion_models/flux3-image-klein-bf16.safetensors
+RUN curl -fsSL --retry 5 --create-dirs -o text_encoders/qwen3vl_4b_bf16.safetensors https://huggingface.co/Comfy-Org/Qwen3-VL/resolve/main/text_encoders/qwen3vl_4b_bf16.safetensors
 
 WORKDIR /comfyui
 RUN pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu130
